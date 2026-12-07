@@ -8,14 +8,42 @@
 </head>
 <body>
 
-    <h1>Minhas imagens</h1>
+    <h1>Calculadora</h1>
     
-    <div class="Galeria">
-        <img src="{{url_for('static', filename='images/cr7.jpg')}}" alt="">
-        <img src="{{url_for('static', filename='images/mago.jpg')}}" alt="">
-        <img src="{{url_for('static', filename='images/renan.jpg')}}" alt="">
-        <img src="{{url_for('static', filename='images/rei.jpg')}}" alt="">
-    </div>
+    <form method="POST">
+        <div class=""campo>
+            <label><strong>Primeiro número:</strong></label>
+            <br><br>
+            <input type="number" step="any" name="num1" required>
+        </div>
 
+        <div class="campo">
+            <label><strong>Operação:</strong></label>
+            <br><br>
+            <select name="operacao">
+                <option value="soma">Somar (+)</option>
+                <option value="subtrair">Subtrair (-)</option>
+                <option value="multiplicacao">Multiplicar (x)</option>
+                <option value="divisao">Dividir (/)</option>
+            </select>
+        </div>
+
+        <div class="campo">
+            <label><strong>Segundo número:</strong></label>
+            <br><br>
+            <input type="number" step="any" name="num2" required>
+        </div>
+
+        <button type="submit">Calcular</button>
+    </form>
+    {% if erro %}
+        <p class="erro">{{ erro }}</p>
+    {% endif %}
+
+    {% if resultado is not none %}
+        <div class="resultado">
+            Resultado: <strong>{{ resultado }}</strong>
+        </div>
+    {% endif %}
 </body>
 </html>
