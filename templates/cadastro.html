@@ -1,72 +1,45 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cadastro de Alunos</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
-    
-    <h1>Formulário de Cadastro</h1>
-    {% if erro %}
-        <p class-="erro">{{ erro }}</p>
-    {% endif %}
+{% extends "base.html" %}
 
-    <form method="POST" action="/cadastro">
+{% block titulo %}Adicionar Game{% endblock %}
+
+{% block conteudo %}
+    <h1>Adicionar Novo Game</h1>
+
+    <form method="POST" action="/cadastro" class="formulario">
         <div class="campo">
-            <label for="nome"><strong>Nome:</strong></label>
-            <br><br>
-            <input type="text" id="nome" name="nome" required>
+            <label for="nome">Nome do Game:</label>
+            <input type="text" id="nome" name="nome" placeholder="Ex: Valorant, Elden Ring, Minecraft..." required>
         </div>
+
         <div class="campo">
-            <label for="email"><strong>Email:</strong></label>
-            <br><br>
-            <input type="email" id="email" name="email" required>
-        </div>
-        <div class="campo">
-            <label for="idade"><strong>Idade:</strong></label>
-            <br><br>
-            <input type="number" id="idade" name="idade" min="14" max="99" required>
-        </div>
-        <div class="campo">
-            <label for="curso"><strong>Curso:</strong></label>
-            <br><br>
-            <select name="curso" id="curso">
-                <option value="web">Programação Web</option>
-                <option value="ia">Inteligência Artificial</option>
-                <option value="design">Design</option>
+            <label for="genero">Gênero:</label>
+            <select id="genero" name="genero">
+                <option value="FPS / Tiro">FPS / Tiro</option>
+                <option value="RPG / Mundo Aberto">RPG / Mundo Aberto</option>
+                <option value="Ação / Aventura">Ação / Aventura</option>
+                <option value="Esportes / Corrida">Esportes / Corrida</option>
+                <option value="Sandbox / Sobrevivência">Sandbox / Sobrevivência</option>
+                <option value="MOBA / Estratégia">MOBA / Estratégia</option>
             </select>
         </div>
-        <button type="submit">Cadastrar</button>
+
+        <div class="campo">
+            <label for="plataforma">Plataforma:</label>
+            <select id="plataforma" name="plataforma">
+                <option value="PC">PC</option>
+                <option value="PlayStation">PlayStation</option>
+                <option value="Xbox">Xbox</option>
+                <option value="Nintendo Switch">Nintendo Switch</option>
+                <option value="Mobile">Mobile</option>
+                <option value="Multiplataforma">Multiplataforma</option>
+            </select>
+        </div>
+
+        <div class="campo">
+            <label for="nota">Nota (0 a 10):</label>
+            <input type="number" id="nota" name="nota" step="any" min="0" max="10" placeholder="Ex: 9.5" required>
+        </div>
+
+        <button type="submit" class="btn-salvar">Salvar no Catálogo</button>
     </form>
-
-    <h2>Cadastros Realizados ({{ cadastros|length }})</h2>
-
-    <table>
-        <thead>
-            <tr>
-                <th>Nome</th>
-                <th>Email</th>
-                <th>Idade</th>
-                <th>Curso</th>
-            </tr>
-        </thead>
-        <body>
-            {% for item in cadastros %}
-            <tr>
-                <td>{{ item.nome }}</td>
-                <td>{{ item.email }}</td>
-                <td>{{ item.idade }}</td>
-                <td>{{ item.curso }}</td>
-            </tr>
-        {% else %}
-            <tr>
-                <td colspan="4">Nenhum cadastro realizado ainda.</td>
-            </tr>
-        {% endfor %}
-        </body>
-    </table>
-
-</body>
-</html>
+{% endblock %}

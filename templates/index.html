@@ -1,49 +1,36 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Galeria de imagens</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
+{% extends "base.html" %}
 
-    <h1>Calculadora</h1>
-    
-    <form method="POST">
-        <div class=""campo>
-            <label><strong>Primeiro número:</strong></label>
-            <br><br>
-            <input type="number" step="any" name="num1" required>
-        </div>
+{% block titulo %}Catálogo de Games{% endblock %}
 
-        <div class="campo">
-            <label><strong>Operação:</strong></label>
-            <br><br>
-            <select name="operacao">
-                <option value="soma">Somar (+)</option>
-                <option value="subtrair">Subtrair (-)</option>
-                <option value="multiplicacao">Multiplicar (x)</option>
-                <option value="divisao">Dividir (/)</option>
-            </select>
-        </div>
+{% block conteudo %}
+    <h1>Catálogo de Games ({{ games|length }})</h1>
 
-        <div class="campo">
-            <label><strong>Segundo número:</strong></label>
-            <br><br>
-            <input type="number" step="any" name="num2" required>
-        </div>
-
-        <button type="submit">Calcular</button>
+    <form method="GET" action="/" class="barra-busca">
+        <input type="text" name="q" value="{{ termo }}" placeholder="Buscar por nome, gênero ou plataforma (ex: PC, PS5)...">
+        <button type="submit">Pesquisar</button>
+        {% if termo %}
+            <a href="/" class="btn-limpar">Limpar</a>
+        {% endif %}
     </form>
-    {% if erro %}
-        <p class="erro">{{ erro }}</p>
-    {% endif %}
 
-    {% if resultado is not none %}
-        <div class="resultado">
-            Resultado: <strong>{{ resultado }}</strong>
-        </div>
-    {% endif %}
-</body>
-</html>
+    <div class="grade-games">
+        {% for g in games %}
+            <div class="card-game">
+                <div class="card-topo">
+                    <span class="badge-plataforma">{{ g['plataforma'] }}</span>
+                    {% if g['nota'] >= 8 %}
+                        <span class="nota nota-alta">{{ g['nota'] }}</span>
+                    {% elif g['nota'] >= 6 %}
+                        <span class="nota nota-media">{{ g['nota'] }}</span>
+                    {% else %}
+                        <span class="nota nota-baixa">{{ g['nota'] }}</span>
+                    {% endif %}
+                </div>
+                <h2>{{ g['nome'] }}</h2>
+                <p class="genero">{{ g['genero'] }}</p>
+            </div>
+        {% else %}
+            <p class="vazio">Nenhum game encontrado no banco de dados.</p>
+        {% endfor %}
+    </div>
+{% endblock %}
