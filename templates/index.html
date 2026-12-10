@@ -16,15 +16,21 @@
     <div class="grade-games">
         {% for g in games %}
             <div class="card-game">
-                <div class="card-topo">
-                    <span class="badge-plataforma">{{ g['plataforma'] }}</span>
-                    {% if g['nota'] >= 8 %}
-                        <span class="nota nota-alta">{{ g['nota'] }}</span>
-                    {% elif g['nota'] >= 6 %}
-                        <span class="nota nota-media">{{ g['nota'] }}</span>
-                    {% else %}
-                        <span class="nota nota-baixa">{{ g['nota'] }}</span>
-                    {% endif %}
+                <div class="card-game">
+                    <div class="card-topo">
+                        <span class="badge-plataforma">{{ g['plataforma'] }}</span>
+                    </div>
+                    <h2>{{ g['nome'] }}</h2>
+                    <p class="genero">{{ g['genero'] }}</p>
+                    <div class="card-rodape">
+                        {% if g['nota'] >= 8 %}
+                            <span class="nota nota-alta">{{ g['nota'] }}</span>
+                        {% elif g['nota'] >= 6 %}
+                            <span class="nota nota-media">{{ g['nota'] }}</span>
+                        {% else %}
+                            <span class="nota nota-baixa">{{ g['nota'] }}</span>
+                        {% endif %}
+                    </div>
                 </div>
                 <h2>{{ g['nome'] }}</h2>
                 <p class="genero">{{ g['genero'] }}</p>

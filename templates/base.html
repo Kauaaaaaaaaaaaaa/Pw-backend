@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}Tier List de Games{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/">Catálogo & Busca</a>
+        <a href="/cadastro">+ Adicionar Game</a>
+    </nav>
+
+    {% block conteudo %}{% endblock %}
+</body>
+</html> 

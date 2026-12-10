@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block titulo %}Editar Game{% endblock %}
+
+{% block conteudo %}
+<section class="formulario-pagina">
+    <p class="sobretitulo">ATUALIZAÇÃO DE REGISTRO</p>
+    <h1>Editar Game</h1>
+    <p class="texto-suave">Altere as informações e salve as modificações.</p>
+
+    <form method="POST" action="{{ url_for('editar', id=game['id']) }}" class="formulario">
+        <div class="campo">
+            <label for="nome">Nome do game</label>
+            <input type="text" id="nome" name="nome" maxlength="100"
+                   value="{{ game['nome'] }}" required>
+        </div>
+        <div class="campo">
+            <label for="genero">Gênero</label>
+            {% set generos = ["FPS / TIRO", "RPG / MUNDO ABERTO", "AÇÃO / AVENTURA", "ESPORTES / CORRIDA", "SANDBOX / SOBREVIVÊNCIA", "MOBA / ESTRATÉGICA", "SIMULAÇÃO / TERROR", "PLATAFORMA"] %}
+            <select name="genero" id="genero" required>
+                {% for item in generos %}
+                <option value="{{ item }}" {% if game['genero'] == item %} selected{% endif %}>{{ item }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="campo">
+            <label for="plataforma">Plataforma</label>
+            {% set plataformas = ["PC", "PlayStation", "Xbox", "Nintendo Switch", "Mobile", "Multiplataforma"] %}
+            <select name="plataforma" id="plataforma" required>
+                {% for item in plataformas %}
+                    <option value="{{ item }}"
+                    {% if game['plataforma'] == item %}
+                    selected{% endif %}>{{ item }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="campo">
+            <label for="nota">Nota de 0 a 10.</label>
+            <input type="number" id="nota" name="nota" min="0" max="10" step="0.1" value="{{ game['nota'] }}" required>
+        </div>
+
+        <div class="acoes-formulario">
+            <button class="botao primario" type="submit">Salvar alterações</button>
+            <a class="botao secundario" href="{{ url_for('index') }}">Cancelar</a>
+        </div>
+    </form>
+</section>
+{% endblock %}
